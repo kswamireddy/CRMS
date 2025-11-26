@@ -1,0 +1,79 @@
+package com.step_definition;
+
+import java.io.IOException;
+
+import com.driver_factory.Driver_Factory;
+import com.pages.Crms_Data_Setups_pom;
+import com.utils.Excel_Utils;
+
+import io.cucumber.java.en.*;
+
+public class Crms_DataSetups_steps {
+	Crms_Data_Setups_pom page = new Crms_Data_Setups_pom(Driver_Factory.getdriver());
+
+	@When("User can check the SDMS Section and click on SDMS section")
+	public void user_can_check_the_sdms_section_and_click_on_sdms_section() {
+		page.sdms();
+	}
+
+	@Then("User can check data setups section and click on Data Setups section")
+	public void User_can_check_data_setups_section_and_click_on_Data_Setups_section() {
+		page.datasetups();
+	}
+
+	@Then("User can check the side nav bar and click on side nav bar")
+	public void User_can_check_the_side_nav_bar_and_click_on_side_nav_bar() {
+		page.sidenav();
+	}
+
+	@Then("User can check Geography section and click on Geography section and check the title")
+	public void User_can_check_Geography_section_and_click_on_Geography_section_and_check_the_title() {
+		page.geograpgy();
+	}
+
+	@Then("User can check the add btn and click on add button")
+	public void User_can_check_the_add_btn_and_click_on_add_button() {
+		page.add();
+	}
+
+	@Then("User can click on country field and select value from value help")
+	public void User_can_click_on_country_field_and_select_value_from_value_help() throws IOException, InterruptedException {
+		page.countryfield();
+	}
+
+	@Then("User can click on Region field and select value from value help")
+	public void User_can_click_on_Region_field_and_select_value_from_value_help() throws InterruptedException, IOException {
+		page.regionfield();
+	}
+
+	@Then("User enter text in city field")
+	public void User_enter_text_in_city_field() throws IOException {
+		page.city();
+	}
+
+	@And("User click on save button")
+	public void User_click_on_save_button() {
+		page.save();
+	}
+
+	@Then("User can check the submitted record and click on submitted record")
+	public void User_can_check_the_submitted_record_and_click_on_submitted_record() throws IOException, InterruptedException {
+		page.submitedrecord();
+	}
+
+	@When("User can edit text in city field")
+	public void User_can_edit_text_in_city_field() throws IOException {
+		page.edit_city();
+	}
+
+	@Then("User can check updated Geography record")
+	public void User_can_check_updated_Geography_record() {
+		page.updated_record();
+	}
+
+	@Then("User can check the Status is Active")
+	public void User_can_check_the_Status_is_Active() throws IOException {
+		page.switch_status();
+	}
+
+}
